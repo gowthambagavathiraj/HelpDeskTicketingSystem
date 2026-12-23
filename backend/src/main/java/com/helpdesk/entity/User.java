@@ -92,7 +92,7 @@ public class User {
     private List<Ticket> assignedTickets;
 
     public enum Role {
-        USER, ADMIN
+        USER, SUPPORT_STAFF, ADMIN
     }
     
     public enum AuthProvider {

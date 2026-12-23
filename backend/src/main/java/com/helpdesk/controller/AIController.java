@@ -9,7 +9,7 @@ import com.helpdesk.entity.User;
 import com.helpdesk.exception.ResourceNotFoundException;
 import com.helpdesk.repository.AILogRepository;
 import com.helpdesk.repository.UserRepository;
-import com.helpdesk.service.GroqAIService;
+import com.helpdesk.service.GeminiAIService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -32,7 +32,7 @@ import java.util.stream.Collectors;
 @Tag(name = "AI Assistant", description = "CampusBot AI endpoints for intelligent assistance")
 public class AIController {
 
-    private final GroqAIService groqAIService;
+    private final GeminiAIService geminiAIService;
     private final AILogRepository aiLogRepository;
     private final UserRepository userRepository;
 
@@ -46,7 +46,7 @@ public class AIController {
         String userEmail = userDetails != null ? userDetails.getUsername() : null;
         log.info("Received AI request from user: {}, session: {}", userEmail, sessionId);
         
-        AIResponse response = groqAIService.ask(request, sessionId, userEmail);
+        AIResponse response = geminiAIService.ask(request, sessionId, userEmail);
         return ResponseEntity.ok(ApiResponse.ok("AI response generated", response));
     }
 
@@ -55,14 +55,14 @@ public class AIController {
     public ResponseEntity<ApiResponse<List<String>>> getSuggestions(
             @RequestParam(defaultValue = "Academic queries") String context) {
         
-        List<String> suggestions = groqAIService.getSuggestedQuestions(context);
+        List<String> suggestions = geminiAIService.getSuggestedQuestions(context);
         return ResponseEntity.ok(ApiResponse.ok("Suggestions retrieved", suggestions));
     }
 
     @DeleteMapping("/history/{sessionId}")
     @Operation(summary = "Clear conversation history", description = "Clear conversation history for a specific session")
     public ResponseEntity<ApiResponse<Void>> clearHistory(@PathVariable String sessionId) {
-        groqAIService.clearConversationHistory(sessionId);
+        geminiAIService.clearConversationHistory(sessionId);
         return ResponseEntity.ok(ApiResponse.ok("Conversation history cleared", null));
     }
 
@@ -101,8 +101,8 @@ public class AIController {
         Map<String, String> health = Map.of(
                 "status", "UP",
                 "service", "CampusBot AI",
-                "model", "Llama 3.3 70B",
-                "provider", "Groq"
+                "model", geminiAIService.getModel(),
+                "provider", "Google Gemini"
         );
         return ResponseEntity.ok(ApiResponse.ok("AI service is healthy", health));
     }

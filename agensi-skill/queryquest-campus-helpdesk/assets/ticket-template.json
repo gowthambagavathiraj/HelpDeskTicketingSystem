@@ -1,0 +1,26 @@
+{
+  "sampleTriageInput": {
+    "query": "My semester fee payment was deducted twice on UPI and my hall ticket is still blocked.",
+    "email": "student.example@campus.edu",
+    "forceTicket": false
+  },
+  "ticketCreatePayload": {
+    "title": "Duplicate semester fee deduction blocking hall ticket",
+    "description": "Student attempted online semester fee payment twice via UPI. Amount debited twice, but exam hall ticket remains blocked in portal.",
+    "priority": "HIGH",
+    "departmentId": 5
+  },
+  "aiResponseSchema": {
+    "answer": "Markdown-formatted answer text",
+    "model": "gemini-3.5-flash-lite",
+    "confidenceScore": 0.45,
+    "intent": "FEES",
+    "sentiment": "FRUSTRATED",
+    "suggestedFAQs": [
+      "How do I submit my semester fees?",
+      "Where can I find the exam timetable?"
+    ],
+    "ticketCreated": true,
+    "ticketId": 101
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "departments": [
+    { "id": 1, "departmentName": "IT Support" },
+    { "id": 2, "departmentName": "Maintenance" },
+    { "id": 3, "departmentName": "HR" },
+    { "id": 4, "departmentName": "Administration" },
+    { "id": 5, "departmentName": "Finance" },
+    { "id": 6, "departmentName": "Operations" }
+  ],
+  "faqs": [
+    {
+      "question": "What is the grading system for the courses?",
+      "answer": "Courses are graded on a 10-point scale: O (Outstanding, 10), A+ (Excellent, 9), A (Very Good, 8), B+ (Good, 7), B (Above Average, 6), C (Average, 5), P (Pass, 4), and F (Fail, 0). A minimum grade of P is required to pass a course.",
+      "category": "Academic queries"
+    },
+    {
+      "question": "How can I apply for a Bus Pass?",
+      "answer": "To apply for a bus pass, students need to fill out the form under Student Services on the transport portal, upload a passport-size photo, pay the bus fee online, and collect the physical pass from the Office of Transportation inside the Admin Building within 3 working days.",
+      "category": "Administrative queries"
+    },
+    {
+      "question": "Where can I find the exam timetable?",
+      "answer": "The mid-semester and end-semester timetables are published on the academic calendar and announcement page 2 weeks before exams begin. You can also download the PDF schedule under Exam Updates.",
+      "category": "Academic queries"
+    },
+    {
+      "question": "What is the minimum attendance requirement?",
+      "answer": "Students must maintain a minimum of 75% attendance in each course to be eligible to sit for the semester end examinations. A condonation of up to 10% may be granted for medical reasons upon submitting valid documents.",
+      "category": "Academic queries"
+    },
+    {
+      "question": "How do I submit my semester fees?",
+      "answer": "Fees can be paid online via the Student Portal under the Finance section using Net Banking, UPI, Credit, or Debit cards. Installment options are available upon written request to the Finance Department.",
+      "category": "Administrative queries"
+    },
+    {
+      "question": "Where is the placement cell located?",
+      "answer": "The Placement & Career Development Cell is located on the Ground Floor of the Block-C Admin building. Office timings are 9:30 AM to 5:30 PM, Monday through Friday.",
+      "category": "Academic queries"
+    }
+  ]
+}

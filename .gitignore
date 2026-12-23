@@ -33,3 +33,5 @@ dist/
 
 # Optional cache folders
 .cache/
+__pycache__/
+*.pyc

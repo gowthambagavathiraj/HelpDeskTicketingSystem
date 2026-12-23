@@ -46,8 +46,8 @@ public class AuthService {
         }
 
         User.Role role = request.getRole() != null ? request.getRole() : User.Role.USER;
-        // Prevent self-assigning ADMIN role through registration
-        if (role == User.Role.ADMIN) {
+        // Prevent self-assigning ADMIN or SUPPORT_STAFF role through registration
+        if (role == User.Role.ADMIN || role == User.Role.SUPPORT_STAFF) {
             role = User.Role.USER;
         }
 
